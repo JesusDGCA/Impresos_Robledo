@@ -1,0 +1,9 @@
+---
+import { preguntas } from '../data/preguntas';
+---
+<section class="band" id="preguntas">
+  <div><h2>Preguntas frecuentes</h2><p>¿Te quedó otra duda? <a href="#contacto">Escríbenos</a> y con gusto te atendemos.</p></div>
+  <div>
+    {preguntas.map(({ p, r }, i) => <details open={i === 0}><summary>{p}</summary><p>{r}</p></details>)}
+  </div>
+</section>

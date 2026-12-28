@@ -1,0 +1,53 @@
+---
+// BORRADOR: el negocio debe revisarlo antes de publicar. El responsable se escribe en src/data/negocio.ts
+// Contenido mínimo según los artículos 15, 16 y 31 de la LFPDPPP (última reforma DOF 14-11-2025).
+import Base from '../layouts/Base.astro';
+import { negocio } from '../data/negocio';
+import { enlaceWhatsApp } from '../lib/whatsapp';
+
+const actualizado = '28 de diciembre de 2026';
+const responsable = negocio.responsable ? `${negocio.responsable}, a cargo de ${negocio.nombre}` : negocio.nombre;
+---
+<Base titulo={`Aviso de privacidad | ${negocio.nombre}`} descripcion={`Qué datos recibe ${negocio.nombre}, para qué los usa y cómo pedir que se corrijan o eliminen.`}>
+  <article class="band legal">
+    <h1>Aviso de privacidad</h1>
+    <p>Última actualización: {actualizado}</p>
+    {!negocio.responsable && <p class="borrador"><strong>Borrador.</strong> Falta el nombre del responsable y la revisión del negocio.</p>}
+
+    <h2>Quién es responsable de tus datos</h2>
+    <p>{responsable}, con domicilio en {negocio.direccion}, {negocio.ciudad}, México.</p>
+
+    <h2>Qué datos usamos</h2>
+    <p>Los que tú decides mandarnos por WhatsApp o Messenger: nombre, ciudad, número de teléfono o perfil, y los detalles de tu pedido, incluido tu diseño o logotipo si lo compartes. No pedimos datos sensibles. Te pedimos no enviarlos.</p>
+
+    <h2>Para qué los usamos</h2>
+    <p>Solo para lo necesario para atenderte:</p>
+    <ul>
+      <li>Responder tus dudas y cotizar.</li>
+      <li>Fabricar, imprimir y entregar tu pedido.</li>
+      <li>Acordar el pago y dar seguimiento.</li>
+    </ul>
+    <p>No los usamos para publicidad. Si algún día quisiéramos hacerlo, primero te pediríamos permiso.</p>
+
+    <h2>Qué guarda esta página</h2>
+    <p>La página no tiene cuentas, no cobra y no guarda tu nombre ni tu ciudad. Los productos que agregas a tu pedido se quedan en tu propio navegador, y puedes borrarlos con el botón "Quitar". Tus datos nos llegan solo cuando envías el mensaje.</p>
+    <p>El mapa y las tipografías se cargan desde Google, que recibe datos técnicos como tu dirección IP. WhatsApp, Messenger y Facebook son de Meta. Cada empresa aplica su propio aviso de privacidad.</p>
+
+    <h2>Con quién los compartimos</h2>
+    <p>No vendemos ni transferimos tus datos a terceros, salvo cuando una autoridad lo pida conforme a la ley. Si para una entrega hiciera falta dar tus datos a una paquetería, lo acordaremos antes contigo.</p>
+
+    <h2>Cómo limitar su uso o ejercer tus derechos</h2>
+    <p>Puedes pedir en cualquier momento el acceso, la rectificación o la cancelación de tus datos, u oponerte a su uso (derechos ARCO), y también retirar tu consentimiento. Escríbenos por <a href={enlaceWhatsApp('Hola, quiero hacer una solicitud sobre mis datos personales.')} target="_blank" rel="noopener">WhatsApp al {negocio.telefono}</a> o acude a nuestro domicilio, e incluye:</p>
+    <ul>
+      <li>Tu nombre y un medio para responderte.</li>
+      <li>Un documento que acredite tu identidad o la de tu representante.</li>
+      <li>Qué derecho quieres ejercer y sobre qué datos.</li>
+      <li>Si es una corrección, el dato correcto y su comprobante.</li>
+    </ul>
+    <p>Te responderemos en un máximo de veinte días. Si procede, lo haremos efectivo dentro de los quince días siguientes.</p>
+    <p>Si no quedas conforme, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.</p>
+
+    <h2>Cambios a este aviso</h2>
+    <p>Cualquier cambio se publicará en esta misma página, con su fecha de actualización.</p>
+  </article>
+</Base>

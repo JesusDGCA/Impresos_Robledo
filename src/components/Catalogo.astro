@@ -1,0 +1,33 @@
+---
+import { productos } from '../data/productos';
+const filtros = [['todo', 'Todo'], ['cajas', 'Cajas'], ['bolsas', 'Bolsas'], ['sombreros', 'Sombreros'], ['impresos', 'Impresos']];
+---
+<section class="band" id="catalogo">
+  <div class="top">
+    <div><h2>Catálogo</h2><p>Elige un producto parecido al que necesitas y mira sus fotos y su modelo en 3D.</p></div>
+    <div class="filtros" role="group" aria-label="Filtrar catálogo">
+      {filtros.map(([id, texto]) => <button type="button" data-filtro={id} aria-pressed={id === 'todo' ? 'true' : 'false'}>{texto}</button>)}
+    </div>
+  </div>
+  <div id="grid">
+    {productos.map((p) => (
+      <article data-tipos={`todo ${p.forma === 'bolsa' ? 'bolsas' : 'cajas'}${p.impreso ? ' impresos' : ''}${p.sombrero ? ' sombreros' : ''}`}>
+        <img src={p.fotos[0]} alt="" loading="lazy" />
+        <div>
+          <h3><a href={`/producto/${p.id}`}>{p.nombre}</a></h3>
+          <p>{p.descripcion}</p>
+          <span class="ver">Ver producto{p.fotos.length > 1 && <small>{p.fotos.length} fotos</small>}</span>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<script>
+  const filtros = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  filtros.forEach((b) => b.addEventListener('click', () => {
+    filtros.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('#grid article').forEach((a) => {
+      a.hidden = !a.dataset.tipos!.split(' ').includes(b.dataset.filtro!);
+    });
+  }));
+</script>

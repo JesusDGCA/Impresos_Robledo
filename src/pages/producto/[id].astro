@@ -1,0 +1,13 @@
+---
+// Página de cada producto. Se crea una por cada bloque de src/data/productos.ts
+import Base from '../../layouts/Base.astro';
+import Configurador from '../../components/Configurador';
+import { productos } from '../../data/productos';
+import { negocio } from '../../data/negocio';
+
+export const getStaticPaths = () => productos.map((p) => ({ params: { id: p.id }, props: { p } }));
+const { p } = Astro.props;
+---
+<Base titulo={`${p.nombre} | ${negocio.nombre}`} descripcion={`${p.descripcion}. Mira sus fotos, su modelo en 3D y cotiza a tu medida.`} imagen={p.fotos[0]}>
+  <Configurador id={p.id} client:load />
+</Base>
