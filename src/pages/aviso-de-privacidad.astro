@@ -2,6 +2,7 @@
 // BORRADOR: el negocio debe revisarlo antes de publicar. El responsable se escribe en src/data/negocio.ts
 // Contenido mínimo según los artículos 15, 16 y 31 de la LFPDPPP (última reforma DOF 14-11-2025).
 import Base from '../layouts/Base.astro';
+import { demo } from '../data/demo';
 import { negocio } from '../data/negocio';
 import { enlaceWhatsApp } from '../lib/whatsapp';
 
@@ -9,6 +10,7 @@ const actualizado = '28 de diciembre de 2026';
 const responsable = negocio.responsable ? `${negocio.responsable}, a cargo de ${negocio.nombre}` : negocio.nombre;
 ---
 <Base titulo={`Aviso de privacidad | ${negocio.nombre}`} descripcion={`Qué datos recibe ${negocio.nombre}, para qué los usa y cómo pedir que se corrijan o eliminen.`}>
+  {demo ? <article class="band legal"><h1>Aviso de privacidad</h1><p>Aquí va el aviso de privacidad del negocio.</p></article> : (
   <article class="band legal">
     <h1>Aviso de privacidad</h1>
     <p>Última actualización: {actualizado}</p>
@@ -50,4 +52,5 @@ const responsable = negocio.responsable ? `${negocio.responsable}, a cargo de ${
     <h2>Cambios a este aviso</h2>
     <p>Cualquier cambio se publicará en esta misma página, con su fecha de actualización.</p>
   </article>
+  )}
 </Base>

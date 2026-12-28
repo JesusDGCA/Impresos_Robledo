@@ -1,17 +1,26 @@
 ---
+import { demo } from '../data/demo';
+import { negocio } from '../data/negocio';
+import { productos } from '../data/productos';
+// Foto grande y dos chicas. En la versión básica salen de los productos que se muestran.
+const fotos = demo
+  ? productos.flatMap((p) => p.fotos).slice(0, 3).map((src) => ({ src, alt: '' }))
+  : [
+    { src: '/img/sombrero-impresa.jpg', alt: 'Caja octagonal azul marino con un sombrero impreso en blanco' },
+    { src: '/img/bolsa-kraft.jpg', alt: 'Bolsa kraft con asa de cordón negro' },
+    { src: '/img/portafolio.jpg', alt: 'Caja naranja tipo portafolio con asa roja' },
+  ];
 ---
 <section class="band" id="inicio">
   <div>
     <h1>Cajas y bolsas con el logo de tu negocio</h1>
-    <p>Fabricamos empaques de cartón a tu medida, con el nombre, el logo y los colores de tu marca. Estamos en León, Guanajuato.</p>
+    <p>Fabricamos empaques de cartón a tu medida, con el nombre, el logo y los colores de tu marca. {!demo && `Estamos en ${negocio.ciudad}.`}</p>
     <div class="acciones">
       <a class="btn" href="#catalogo">Ver catálogo</a>
       <a class="btn claro" href="#cotizar">Armar mi caja en 3D</a>
     </div>
   </div>
   <div class="collage">
-    <img src="/img/sombrero-impresa.jpg" alt="Caja octagonal azul marino con un sombrero impreso en blanco" />
-    <img src="/img/bolsa-kraft.jpg" alt="Bolsa kraft con asa de cordón negro" />
-    <img src="/img/portafolio.jpg" alt="Caja naranja tipo portafolio con asa roja" />
+    {fotos.map((f) => <img src={f.src} alt={f.alt} />)}
   </div>
 </section>

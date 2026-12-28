@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type SubmitEvent } from 'react';
 import { useStore } from '@nanostores/react';
 import { buscarColor, buscarProducto, colores, productos } from '../data/productos';
 import { $elegido, agregar, elegir } from '../lib/pedido';
+import { negocio } from '../data/negocio';
 import { detalle, enlaceWhatsApp } from '../lib/whatsapp';
 import Galeria from './Galeria';
 import Vista3D from './Vista3D';
@@ -66,7 +67,7 @@ export default function Configurador({ id }: { id?: string }) {
       ) : (
         <div>
           <h2>Arma tu caja a la medida</h2>
-          <p>Pon tus medidas, mira cómo queda y arma tu pedido. Lo mandas completo por WhatsApp.</p>
+          <p>Pon tus medidas, mira cómo queda y arma tu pedido.{negocio.whatsapp && ' Lo mandas completo por WhatsApp.'}</p>
         </div>
       )}
       <div className="stage">
@@ -102,8 +103,8 @@ export default function Configurador({ id }: { id?: string }) {
         </label>
         <button className="btn all" type="submit">{agregado ? 'Agregado. Puedes sumar otro' : 'Agregar al pedido'}</button>
         {id && <a className="btn claro all" href="/#pedido">Ver mi pedido</a>}
-        {id && <a className="duda all" target="_blank" rel="noopener" href={enlaceWhatsApp(duda)}>Tengo una duda, preguntar por WhatsApp</a>}
-        <small className="all">La vista 3D es una guía de proporción. El precio y el material se confirman por WhatsApp.</small>
+        {id && negocio.whatsapp && <a className="duda all" target="_blank" rel="noopener" href={enlaceWhatsApp(duda)}>Tengo una duda, preguntar por WhatsApp</a>}
+        <small className="all">La vista 3D es una guía de proporción. El precio y el material se confirman {negocio.whatsapp ? 'por WhatsApp' : 'con el negocio'}.</small>
       </form>
     </section>
   );

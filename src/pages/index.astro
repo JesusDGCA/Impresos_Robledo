@@ -7,10 +7,11 @@ import Portada from '../components/Portada.astro';
 import QuienesSomos from '../components/QuienesSomos.astro';
 import Preguntas from '../components/Preguntas.astro';
 import Contacto from '../components/Contacto.astro';
+import { demo } from '../data/demo';
 import { negocio } from '../data/negocio';
 
 const titulo = `${negocio.nombre} | Cajas y empaques de cartón a la medida`;
-const descripcion = 'Cajas de cartón, bolsas y empaques impresos a tu medida. Arma tu caja en 3D y manda tu pedido por WhatsApp.';
+const descripcion = 'Cajas de cartón, bolsas y empaques impresos a tu medida. Arma tu caja en 3D' + (demo ? '.' : ' y manda tu pedido por WhatsApp.');
 ---
 <Base titulo={titulo} descripcion={descripcion}>
   <Portada />

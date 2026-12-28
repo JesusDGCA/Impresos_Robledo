@@ -3,7 +3,7 @@ import react from '@astrojs/react';
 
 export default defineConfig({
   // Cámbialo por el dominio final cuando lo compren
-  site: 'https://impresos-robledo.pages.dev',
+  site: 'https://elaborate-pika-2c90e3.netlify.app/',
   integrations: [react()],
   // Lista de lo único que la página puede cargar. Si agregas un servicio externo (video, mapa,
   // estadísticas, pagos) y no aparece, añade aquí su dominio. Se aplica en build, no en "npm run dev".

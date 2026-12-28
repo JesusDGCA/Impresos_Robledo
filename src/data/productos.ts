@@ -6,6 +6,8 @@
 // Ocultar un producto:  agrega  visible: false
 // Sin modelo 3D:        agrega  sin3d: true
 
+import { demo, productosDemo } from './demo';
+
 /** Modelo 3D que se usa para dibujar el producto */
 export type Forma =
   | 'caja'      // tapa con bisagra atrás
@@ -202,7 +204,7 @@ const todos: Producto[] = [
 ];
 
 export const productos = todos
-  .filter((p) => p.visible !== false)
+  .filter((p) => (demo ? productosDemo.includes(p.id) : p.visible !== false))
   .map((p) => ({ ...p, fotos: p.fotos.map((f) => `/img/${f}`) }));
 export const buscarProducto = (id: string) => productos.find((p) => p.id === id);
 export const buscarColor = (id: string) => colores.find((c) => c.id === id);

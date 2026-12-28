@@ -1,5 +1,17 @@
 ---
+import { demo } from '../data/demo';
 ---
+{demo ? (
+<section class="band" id="quienes-somos">
+  <div>
+    <h2>Quiénes somos</h2>
+    <p>Aquí va la historia del negocio: quiénes son, desde cuándo trabajan y qué los distingue.</p>
+    <p>Este texto es de ejemplo y se cambia por la información del negocio.</p>
+    <a class="btn" href="#cotizar">Ver mi marca en una caja</a>
+  </div>
+  <div class="hueco">Foto del taller o del equipo</div>
+</section>
+) : (
 <section class="band" id="quienes-somos">
   <div>
     <h2>Quiénes somos</h2>
@@ -16,3 +28,4 @@
     <figcaption>Algunos de nuestros trabajos.</figcaption>
   </figure>
 </section>
+)}

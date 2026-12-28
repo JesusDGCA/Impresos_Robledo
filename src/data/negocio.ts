@@ -1,5 +1,12 @@
+import { demo } from './demo';
+
+interface Negocio {
+  nombre: string; responsable: string; whatsapp: string; telefono: string;
+  direccion: string; ciudad: string; messenger: string; facebook: string;
+}
+
 // Datos del negocio. Cambia aquí y se actualiza toda la página.
-export const negocio = {
+const real: Negocio = {
   nombre: 'Impresos Robledo',
   // PENDIENTE: nombre completo de la persona dueña o razón social. Lo pide el aviso de privacidad.
   // Mientras esté vacío, el aviso dice que es un borrador.
@@ -12,3 +19,17 @@ export const negocio = {
   messenger: 'https://m.me/61595486184141',
   facebook: 'https://www.facebook.com/profile.php?id=61595486184141',
 };
+
+// Datos de plantilla para la versión básica. Lo que está vacío no se muestra.
+const plantilla: Negocio = {
+  nombre: 'Impresos Robledo',
+  responsable: '',
+  whatsapp: '',
+  telefono: '000 000 0000',
+  direccion: 'Calle Ejemplo 123, colonia Ejemplo',
+  ciudad: 'Ciudad, Estado',
+  messenger: '',
+  facebook: '',
+};
+
+export const negocio = demo ? plantilla : real;

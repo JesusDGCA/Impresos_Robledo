@@ -36,13 +36,15 @@ export default function Pedido() {
       </div>
       <div className="envio">
         <label>Tu nombre<input maxLength={60} autoComplete="name" value={cliente} onChange={(e) => setCliente(e.target.value)} /></label>
-        <label>Tu ciudad<input maxLength={60} autoComplete="address-level2" placeholder="León" value={ciudad} onChange={(e) => setCiudad(e.target.value)} /></label>
+        <label>Tu ciudad<input maxLength={60} autoComplete="address-level2" placeholder={negocio.ciudad.split(',')[0]} value={ciudad} onChange={(e) => setCiudad(e.target.value)} /></label>
         <label>Notas (opcional)<input maxLength={200} placeholder="Entrega, material, fecha" value={notas} onChange={(e) => setNotas(e.target.value)} /></label>
+        {negocio.whatsapp ? <>
         {vacio
           ? <a className="btn" aria-disabled="true" href="#cotizar">Agrega un producto para enviar</a>
           : <a className="btn" target="_blank" rel="noopener" href={enlaceWhatsApp(mensajePedido(pedido, cliente.trim(), ciudad.trim(), notas.trim()))}>Enviar pedido por WhatsApp</a>}
         <small>Se abre un chat con tu pedido ya escrito. Ahí te atiende una persona y afinan detalles, precio, entrega y pago. En la página no se paga nada.</small>
         <small>{negocio.responsable || negocio.nombre}, con domicilio en {negocio.direccion}, {negocio.ciudad}, usa tu nombre, ciudad, teléfono y pedido solo para cotizar, fabricar y entregar. No pedimos datos sensibles. Para limitar su uso, escríbenos por WhatsApp. <a href="/aviso-de-privacidad">Ver el aviso de privacidad</a></small>
+        </> : <p className="aviso-demo">El envío del pedido se activa en la versión final.</p>}
       </div>
     </section>
   );

@@ -1,21 +1,23 @@
 ---
 import { negocio } from '../data/negocio';
+import { demo } from '../data/demo';
 import { enlaceWhatsApp } from '../lib/whatsapp';
 const lugar = encodeURIComponent(`${negocio.direccion}, ${negocio.ciudad}`);
 ---
 <section class="band" id="contacto">
   <div>
     <h2>Contacto y ubicación</h2>
-    <p>Te atiende una persona, no un sistema automático. Dinos qué quieres empacar, cuánto mide y cuántas piezas necesitas.</p>
+    <p>{demo ? 'Datos de ejemplo. Se cambian por los del negocio.' : 'Te atiende una persona, no un sistema automático. Dinos qué quieres empacar, cuánto mide y cuántas piezas necesitas.'}</p>
     <div class="acciones">
       {negocio.whatsapp && <a class="btn" target="_blank" rel="noopener" href={enlaceWhatsApp('Hola, quiero información sobre sus cajas y empaques.')}>Escribir por WhatsApp</a>}
-      <a class:list={['btn', { claro: negocio.whatsapp }]} target="_blank" rel="noopener" href={negocio.messenger}>Escribir por Messenger</a>
+      {negocio.messenger && <a class:list={['btn', { claro: negocio.whatsapp }]} target="_blank" rel="noopener" href={negocio.messenger}>Escribir por Messenger</a>}
     </div>
     <dl>
+      {demo && <div><dt>Teléfono</dt><dd>{negocio.telefono}</dd></div>}
       {negocio.whatsapp && <div><dt>WhatsApp</dt><dd><a target="_blank" rel="noopener" href={enlaceWhatsApp('Hola, quiero información sobre sus cajas y empaques.')}>{negocio.telefono}</a></dd></div>}
-      <div><dt>Dirección</dt><dd>{negocio.direccion}<br />{negocio.ciudad}</dd><dd><a href={`https://www.google.com/maps/search/?api=1&query=${lugar}`} target="_blank" rel="noopener">Cómo llegar</a></dd></div>
-      <div><dt>Facebook</dt><dd><a href={negocio.facebook} target="_blank" rel="noopener">{negocio.nombre}</a></dd></div>
+      <div><dt>Dirección</dt><dd>{negocio.direccion}<br />{negocio.ciudad}</dd>{!demo && <dd><a href={`https://www.google.com/maps/search/?api=1&query=${lugar}`} target="_blank" rel="noopener">Cómo llegar</a></dd>}</div>
+      {negocio.facebook && <div><dt>Facebook</dt><dd><a href={negocio.facebook} target="_blank" rel="noopener">{negocio.nombre}</a></dd></div>}
     </dl>
   </div>
-  <iframe title={`Mapa: ${negocio.direccion}`} src={`https://www.google.com/maps?q=${lugar}&z=16&hl=es&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  {demo ? <div class="hueco">Mapa con la ubicación del negocio</div> : <iframe title={`Mapa: ${negocio.direccion}`} src={`https://www.google.com/maps?q=${lugar}&z=16&hl=es&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>}
 </section>
